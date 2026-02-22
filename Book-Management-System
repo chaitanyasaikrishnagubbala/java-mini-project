@@ -1,0 +1,200 @@
+import java.util.*;
+import java.lang.*;
+class Node{													//creating a class Node 
+	int bid;
+	String author;
+	String bname;
+	int pag;
+	Node next;
+	Node(int bid,String author, String bname,int pag)
+	{
+		this.bid=bid;
+		this.author=author;
+		this.bname=bname;
+		this.pag=pag;
+		this.next=null;
+	}
+}
+class Book4{												//creating a Book class
+	static Node head = null;
+	public static  void AddBook(Scanner s)  				//method for add book
+	{
+		System.out.println("enter Id of Book");
+		int bid=s.nextInt();
+		s.nextLine();
+		System.out.println("enter Author Name");
+		String author=s.nextLine();
+		System.out.println("enter Name of Book");
+		String bname=s.nextLine();
+		System.out.println("Enter no of pages of Book");
+		int pag=s.nextInt();
+		Node n = new Node(bid,author,bname,pag);
+		if(head==null)
+		{
+			head=n;
+		}
+		else{
+			Node temp=head;
+			while(temp.next!=null)
+			{
+				temp=temp.next;
+			}
+			temp.next=n;
+		}
+		
+	}
+	public static void Remove(Scanner s) 						//method for remove book
+	{
+		System.out.println("enter book id");
+		int se = s.nextInt();
+		if(head==null)
+		{
+			System.out.println("cant remove because it is empty");
+		}
+		else if(head.bid == se)
+		{
+				head = head.next;
+				System.out.println("Book removed successfully");
+				return;
+		}
+		else{
+			Node temp=head;
+			while(temp.next!=null)
+			{
+				if(temp.next.bid==se)
+				{
+					temp.next=temp.next.next;
+					System.out.println("Book removed successfully");
+					return ;
+				}
+				temp=temp.next;
+			}
+			
+		}
+			
+		
+	}
+	public static void Change(Scanner s)						//method for update
+	{
+		System.out.println("enter book id");
+		int se=s.nextInt();
+		if(head==null)
+		{
+			System.out.println("cant remove because it is empty");
+		}
+		else if(head.bid == se){
+				System.out.println("enter what do you update");
+				System.out.println("1.bookid");
+				System.out.println("2.book author");
+				System.out.println("3.Book name");
+				System.out.println("4.book pages");
+				int op = s.nextInt();
+				switch(op)
+				{
+					case 1: System.out.println("enter new book id");
+							int i = s.nextInt();
+							head.bid=i;
+							break;
+					case 2: System.out.println("enter new author name");
+							String a = s.nextLine();
+							head.author=a;
+							break;
+					case 3: System.out.println("enter new book name");
+							String n = s.nextLine();
+							head.bname=n;
+							break;
+					case 4: System.out.println("enter new book pages");
+							int h = s.nextInt();
+							head.pag=h;
+							break;
+				}
+					System.out.println("Updated succesfully");
+					return;
+		}
+		else{
+			Node temp=head;
+			System.out.println("enter book id");
+			while(temp.next!=null)
+			{
+				if(temp.next.bid==se)
+				{
+						System.out.println("enter what do you update");
+						System.out.println("1.bookid");
+						System.out.println("2.book author");
+						System.out.println("3.Book name");
+						System.out.println("4.book pages");
+						int op = s.nextInt();
+								switch(op)
+								{
+									case 1: System.out.println("enter new book id");
+											int i = s.nextInt();
+											temp.bid=i;
+											break;
+									case 2: System.out.println("enter new author name");
+											String a = s.nextLine();
+											temp.author=a;
+											break;
+									case 3: System.out.println("enter new book name");
+											String n = s.nextLine();
+											temp.bname=n;
+											break;
+									case 4: System.out.println("enter new book pages");
+											int h = s.nextInt();
+											temp.pag=h;
+											break;
+								}
+								System.out.println("Updated succesfully");
+								return ;
+				}
+				temp=temp.next;
+			}
+			
+		}
+			
+		
+	}
+	public static void View()								//method for View stock
+	{
+		System.out.println("\t\t\t |||Here stock|||");
+		if(head==null)
+			System.out.println("Book are not Available");
+		else{
+			Node temp=head;
+			while(temp!=null)
+			{
+				System.out.println("|bookid="+temp.bid+"|->book author="+temp.author+"|->book name="+temp.bname+"|->book pages="+temp.pag);
+				temp=temp.next;
+			}
+		}
+	}
+	public static void main(String args[])					//Main method
+	{
+		Scanner sc = new Scanner(System.in);
+		boolean option= true;
+		while(option)
+		{
+			System.out.println("\t\t\tBook Management");
+			System.out.println("1.Add");
+			System.out.println("2.Remove");
+			System.out.println("3.Update");
+			System.out.println("4.View Stock");
+			System.out.println("5.exit");
+			System.out.println("enter option");
+			int choice=sc.nextInt();
+			switch(choice)
+			{
+				case 1: Book4.AddBook(sc);
+						break;
+				case 2: Book4.Remove(sc);
+						break;
+				case 3: Book4.Change(sc);
+						break;
+				case 4: Book4.View();
+						break;
+				case 5: System.out.println("Ok I am Leaving now");
+						option=false;
+					
+			}
+		}
+	}
+}
